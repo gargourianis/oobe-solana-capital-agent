@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TNAgentPy-CapitalAgent — OOBE Autonomous Capital Agent</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b1120; color: #f8fafc; margin: 0; padding: 28px;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; }
+    h1 { margin: 0 0 6px 0; font-size: 25px; }
+    .sub { color: #94a3b8; margin: 0 0 20px 0; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .card, .panel { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; }
+    .panel { margin-bottom: 18px; }
+    .panel h2 { margin: 0 0 12px 0; font-size: 16px; }
+    .lbl { color: #94a3b8; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+    .val { font-size: 24px; font-weight: 700; margin-top: 6px; }
+    .muted { color: #94a3b8; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid #334155; text-align: left; }
+    th { color: #94a3b8; font-size: 11px; text-transform: uppercase; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; color: #fff; }
+    code { background: #0f172a; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+    .chart { width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>TNAgentPy-CapitalAgent — Autonomous Solana Capital Agent</h1>
+    <p class="sub">OOBE Protocol SAP MCP Integration (LIVE SAP MCP CONNECTED) · https://mcp.sap.oobeprotocol.ai/mcp</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="lbl">Final Equity (Paper)</div>
+        <div class="val" style="color:#f87171">950.39 USD</div>
+        <div class="muted">PnL: -49.61 USD (-4.96%)</div>
+      </div>
+      <div class="card">
+        <div class="lbl">Liquid USDC Reserve</div>
+        <div class="val" style="color:#38bdf8">495.07 USDC</div>
+        <div class="muted">Mandatory reserve floor enforced</div>
+      </div>
+      <div class="card">
+        <div class="lbl">Max Drawdown</div>
+        <div class="val">6.40%</div>
+        <div class="muted">Circuit breaker armed at 6.0%</div>
+      </div>
+      <div class="card">
+        <div class="lbl">Guardrail Audit</div>
+        <div class="val">20 / 41</div>
+        <div class="muted">20 approved · 21 blocked</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Equity Curve</h2>
+      <svg viewBox="0 0 700 180" class="chart"><line x1="34" y1="146" x2="666" y2="146" stroke="#334155" /><polyline fill="none" stroke="#22c55e" stroke-width="2.5" points="34.0,64.0 55.1,64.0 76.1,64.0 97.2,64.0 118.3,64.0 139.3,64.0 160.4,64.0 181.5,64.0 202.5,64.0 223.6,64.0 244.7,64.0 265.7,64.0 286.8,64.0 307.9,64.6 328.9,60.5 350.0,53.7 371.1,59.1 392.1,60.6 413.2,60.3 434.3,62.3 455.3,41.7 476.4,58.2 497.5,75.8 518.5,94.4 539.6,81.3 560.7,96.4 581.7,99.1 602.8,100.2 623.9,98.0 644.9,116.0 666.0,138.8" /><text x="34" y="18" fill="#94a3b8" font-size="11">High: 1,014.79 USD</text><text x="666" y="18" text-anchor="end" fill="#94a3b8" font-size="11">Low: 950.39 USD</text></svg>
+    </div>
+
+    <div class="panel">
+      <h2>OOBE SAP MCP Catalog (453 Tools Discovered)</h2>
+      <p class="muted"><strong>Live <code>sap_get_global_state</code> telemetry:</strong> <code>Connected to live SAP MCP server.</code></p>
+      <table>
+        <thead><tr><th>Tool Name</th><th>Description</th></tr></thead>
+        <tbody><tr><td><code>sap_protocol_invariants</code></td><td>Free read-only protocol invariant card for agents. Returns the current SAP program id, protocol treasury, source-level expected 0.1 SOL regi</td></tr><tr><td><code>sap_agent_identity_plan</code></td><td>Free read-only planner for SAP agent registration, profile/image updates, Metaplex/MPL Core identity linking, SNS linking, x402 pricing meta</td></tr><tr><td><code>sap_register_agent</code></td><td>DISABLED: this direct write cannot run in hosted Steve (no server keypair) and fails with &quot;Explicit user approval is required&quot; or hosted_loc</td></tr><tr><td><code>sap_update_agent</code></td><td>Local-signer-only: update the connected wallet SAP agent using SDK AgentModule.update. Hosted accountless SAP MCP rejects this direct write </td></tr><tr><td><code>sap_deactivate_agent</code></td><td>Deactivate the connected wallet SAP agent. SAP MCP context: Direct synapse-sap-sdk wrapper served by this MCP. Read tools return on-chain st</td></tr><tr><td><code>sap_reactivate_agent</code></td><td>Reactivate the connected wallet SAP agent. SAP MCP context: Direct synapse-sap-sdk wrapper served by this MCP. Read tools return on-chain st</td></tr><tr><td><code>sap_agent_migrate_pricing_menu</code></td><td>Backfill or resync the AgentPricingMenu PDA for the connected wallet SAP agent. Run this once if sap_update_agent, sap_close_agent, or creat</td></tr><tr><td><code>sap_close_agent</code></td><td>Close the connected wallet SAP agent and reclaim rent. SAP MCP context: Direct synapse-sap-sdk wrapper served by this MCP. Read tools return</td></tr><tr><td><code>sap_report_calls</code></td><td>Report served call count for the connected wallet SAP agent. SAP MCP context: Direct synapse-sap-sdk wrapper served by this MCP. Read tools </td></tr><tr><td><code>sap_update_reputation_metrics</code></td><td>Update self-reported latency and uptime metrics for the connected wallet SAP agent. SAP MCP context: Reputation and trust flow. Use after ve</td></tr><tr><td><code>sap_get_agent</code></td><td>Free exact SAP agent identity read by owner wallet. If omitted, fetches the connected wallet agent. Use this before paid discovery when the </td></tr><tr><td><code>sap_get_agent_stats</code></td><td>Free exact SAP agent stats read by agent PDA. Use after sap_get_agent or sap_get_agent_profile when stats are needed. SAP MCP context: Read-</td></tr><tr><td><code>sap_get_global_state</code></td><td>Free compact global SAP registry state read. Use for initial orientation before paid network analytics. SAP MCP context: Read-only SAP SDK w</td></tr><tr><td><code>sap_build_agent_register_transaction</code></td><td>Hosted-safe unsigned builder for register_agent. Browser runtimes preview this transaction, the owner wallet approves and signs locally, the</td></tr><tr><td><code>sap_build_agent_update_transaction</code></td><td>Hosted-safe unsigned builder for update_agent. The owner wallet signs locally after preview; null fields are ignored on-chain. SAP MCP conte</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h2>Paper Execution Log</h2>
+      <table>
+        <thead>
+          <tr><th>Cycle</th><th>Action</th><th>Token</th><th style="text-align:right">Notional</th><th style="text-align:right">Fill Price</th><th style="text-align:right">Fee</th><th>Rationale</th></tr>
+        </thead>
+        <tbody><tr><td>#13</td><td><strong>BUY</strong></td><td>BONK</td><td class='num'>159.26 USD</td><td class='num'>3.211e-05</td><td class='num'>0.1593 USD</td><td>Bullish EMA crossover (+1.98%), RSI=57.0, vol=2.53%.</td></tr><tr><td>#15</td><td><strong>SELL</strong></td><td>BONK</td><td class='num'>99.78 USD</td><td class='num'>3.351e-05</td><td class='num'>0.0998 USD</td><td>Overbought profit-taking (RSI=76.4)</td></tr><tr><td>#16</td><td><strong>BUY</strong></td><td>JUP</td><td class='num'>150.70 USD</td><td class='num'>1.03372</td><td class='num'>0.1507 USD</td><td>Bullish EMA crossover (+1.71%), RSI=71.8, vol=1.52%.</td></tr><tr><td>#16</td><td><strong>BUY</strong></td><td>BONK</td><td class='num'>127.11 USD</td><td class='num'>3.215e-05</td><td class='num'>0.1271 USD</td><td>Bullish EMA crossover (+1.53%), RSI=56.9, vol=2.82%.</td></tr><tr><td>#17</td><td><strong>BUY</strong></td><td>JUP</td><td class='num'>138.63 USD</td><td class='num'>1.03536</td><td class='num'>0.1386 USD</td><td>Bullish EMA crossover (+1.41%), RSI=67.2, vol=1.51%.</td></tr><tr><td>#17</td><td><strong>BUY</strong></td><td>BONK</td><td class='num'>112.60 USD</td><td class='num'>3.205e-05</td><td class='num'>0.1126 USD</td><td>Bullish EMA crossover (+0.98%), RSI=59.2, vol=2.69%.</td></tr><tr><td>#18</td><td><strong>BUY</strong></td><td>JUP</td><td class='num'>56.13 USD</td><td class='num'>1.05658</td><td class='num'>0.0561 USD</td><td>Bullish EMA crossover (+1.57%), RSI=70.1, vol=1.60%.</td></tr><tr><td>#19</td><td><strong>BUY</strong></td><td>SOL</td><td class='num'>72.47 USD</td><td class='num'>175.883</td><td class='num'>0.0725 USD</td><td>Oversold mean-reversion signal (RSI=26.7).</td></tr><tr><td>#20</td><td><strong>SELL</strong></td><td>SOL</td><td class='num'>36.30 USD</td><td class='num'>176.1</td><td class='num'>0.0363 USD</td><td>Bearish EMA cross (-1.28%)</td></tr><tr><td>#20</td><td><strong>SELL</strong></td><td>JUP</td><td class='num'>216.02 USD</td><td class='num'>1.08129</td><td class='num'>0.2160 USD</td><td>Overbought profit-taking (RSI=76.2)</td></tr><tr><td>#21</td><td><strong>SELL</strong></td><td>SOL</td><td class='num'>18.18 USD</td><td class='num'>176.406</td><td class='num'>0.0182 USD</td><td>Bearish EMA cross (-1.13%)</td></tr><tr><td>#21</td><td><strong>BUY</strong></td><td>JUP</td><td class='num'>160.94 USD</td><td class='num'>1.07383</td><td class='num'>0.1609 USD</td><td>Bullish EMA crossover (+1.95%), RSI=64.7, vol=1.44%.</td></tr><tr><td>#21</td><td><strong>SELL</strong></td><td>BONK</td><td class='num'>145.69 USD</td><td class='num'>3.081e-05</td><td class='num'>0.1457 USD</td><td>Bearish EMA cross (-0.72%)</td></tr><tr><td>#22</td><td><strong>BUY</strong></td><td>SOL</td><td class='num'>69.07 USD</td><td class='num'>174.443</td><td class='num'>0.0691 USD</td><td>Oversold mean-reversion signal (RSI=27.6).</td></tr><tr><td>#22</td><td><strong>BUY</strong></td><td>JUP</td><td class='num'>49.96 USD</td><td class='num'>1.05355</td><td class='num'>0.0500 USD</td><td>Bullish EMA crossover (+1.48%), RSI=45.3, vol=1.57%.</td></tr><tr><td>#22</td><td><strong>SELL</strong></td><td>BONK</td><td class='num'>70.25 USD</td><td class='num'>2.972e-05</td><td class='num'>0.0703 USD</td><td>Bearish EMA cross (-1.67%)</td></tr><tr><td>#23</td><td><strong>SELL</strong></td><td>SOL</td><td class='num'>43.93 USD</td><td class='num'>176.009</td><td class='num'>0.0439 USD</td><td>Bearish EMA cross (-1.04%)</td></tr><tr><td>#23</td><td><strong>BUY</strong></td><td>BONK</td><td class='num'>69.36 USD</td><td class='num'>2.764e-05</td><td class='num'>0.0694 USD</td><td>Oversold mean-reversion signal (RSI=22.9).</td></tr><tr><td>#24</td><td><strong>SELL</strong></td><td>SOL</td><td class='num'>22.01 USD</td><td class='num'>176.354</td><td class='num'>0.0220 USD</td><td>Bearish EMA cross (-0.83%)</td></tr><tr><td>#25</td><td><strong>SELL</strong></td><td>SOL</td><td class='num'>10.80 USD</td><td class='num'>173.052</td><td class='num'>0.0108 USD</td><td>Bearish EMA cross (-1.03%)</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h2>Programmatic Risk Guardrail Audit</h2>
+      <table>
+        <thead><tr><th>Action</th><th>Token</th><th>Verdict</th><th>Rule</th><th>Details</th></tr></thead>
+        <tbody><tr><td>SELL</td><td>SOL</td><td><span class='badge' style='background:#16a34a'>APPROVED</span></td><td><code>APPROVED</code></td><td>Approved SELL SOL for 22.01 USD (within all mandates).</td></tr><tr><td>BUY</td><td>JUP</td><td><span class='badge' style='background:#dc2626'>BLOCKED</span></td><td><code>RATE_LIMIT</code></td><td>Reached max trades per window (8).</td></tr><tr><td>BUY</td><td>BONK</td><td><span class='badge' style='background:#dc2626'>BLOCKED</span></td><td><code>RATE_LIMIT</code></td><td>Reached max trades per window (8).</td></tr><tr><td>SELL</td><td>SOL</td><td><span class='badge' style='background:#16a34a'>APPROVED</span></td><td><code>APPROVED</code></td><td>Approved SELL SOL for 10.80 USD (within all mandates).</td></tr><tr><td>BUY</td><td>JUP</td><td><span class='badge' style='background:#dc2626'>BLOCKED</span></td><td><code>RATE_LIMIT</code></td><td>Reached max trades per window (8).</td></tr><tr><td>BUY</td><td>BONK</td><td><span class='badge' style='background:#dc2626'>BLOCKED</span></td><td><code>RATE_LIMIT</code></td><td>Reached max trades per window (8).</td></tr><tr><td>BUY</td><td>SOL</td><td><span class='badge' style='background:#dc2626'>BLOCKED</span></td><td><code>RATE_LIMIT</code></td><td>Reached max trades per window (8).</td></tr><tr><td>BUY</td><td>JUP</td><td><span class='badge' style='background:#dc2626'>BLOCKED</span></td><td><code>RATE_LIMIT</code></td><td>Reached max trades per window (8).</td></tr><tr><td>BUY</td><td>BONK</td><td><span class='badge' style='background:#dc2626'>BLOCKED</span></td><td><code>RATE_LIMIT</code></td><td>Reached max trades per window (8).</td></tr><tr><td>BUY</td><td>SOL</td><td><span class='badge' style='background:#dc2626'>BLOCKED</span></td><td><code>RATE_LIMIT</code></td><td>Reached max trades per window (8).</td></tr><tr><td>BUY</td><td>JUP</td><td><span class='badge' style='background:#dc2626'>BLOCKED</span></td><td><code>RATE_LIMIT</code></td><td>Reached max trades per window (8).</td></tr><tr><td>BUY</td><td>BONK</td><td><span class='badge' style='background:#dc2626'>BLOCKED</span></td><td><code>RATE_LIMIT</code></td><td>Reached max trades per window (8).</td></tr><tr><td>BUY</td><td>SOL</td><td><span class='badge' style='background:#dc2626'>BLOCKED</span></td><td><code>RATE_LIMIT</code></td><td>Reached max trades per window (8).</td></tr><tr><td>BUY</td><td>JUP</td><td><span class='badge' style='background:#dc2626'>BLOCKED</span></td><td><code>RATE_LIMIT</code></td><td>Reached max trades per window (8).</td></tr><tr><td>BUY</td><td>BONK</td><td><span class='badge' style='background:#dc2626'>BLOCKED</span></td><td><code>RATE_LIMIT</code></td><td>Reached max trades per window (8).</td></tr><tr><td>BUY</td><td>SOL</td><td><span class='badge' style='background:#dc2626'>BLOCKED</span></td><td><code>RATE_LIMIT</code></td><td>Reached max trades per window (8).</td></tr><tr><td>BUY</td><td>JUP</td><td><span class='badge' style='background:#dc2626'>BLOCKED</span></td><td><code>RATE_LIMIT</code></td><td>Reached max trades per window (8).</td></tr><tr><td>BUY</td><td>BONK</td><td><span class='badge' style='background:#dc2626'>BLOCKED</span></td><td><code>RATE_LIMIT</code></td><td>Reached max trades per window (8).</td></tr><tr><td>BUY</td><td>SOL</td><td><span class='badge' style='background:#dc2626'>BLOCKED</span></td><td><code>RATE_LIMIT</code></td><td>Reached max trades per window (8).</td></tr><tr><td>BUY</td><td>BONK</td><td><span class='badge' style='background:#dc2626'>BLOCKED</span></td><td><code>RATE_LIMIT</code></td><td>Reached max trades per window (8).</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
